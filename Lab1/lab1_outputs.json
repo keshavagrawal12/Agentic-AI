@@ -1,0 +1,142 @@
+{
+  "v1": [
+    {
+      "no": 1,
+      "prompt": "What is the difference between a pit stop under a safety car and a normal pit stop in F1?",
+      "reply": ""
+    },
+    {
+      "no": 2,
+      "prompt": "A race has 57 laps of 5.3 km. A pit stop costs 22 seconds and fresh tyres are 1.5 seconds per lap faster. What is the race distance, and after how many laps does the stop pay back?",
+      "reply": "**Race distance:**  \n57 laps \u00d7 5.3 km per lap = **302.1 km**\n\n**When the pit stop pays back:**  \nFresh tyres save 1.5 seconds per lap, so the number of laps needed to recover the 22-second stop is:\n\n22 \u00f7 1.5 \u2248 **14.7 laps**\n\nSo the stop pays back after **about 15 laps** on fresh tyres."
+    },
+    {
+      "no": 3,
+      "prompt": "Who will win the next Formula 1 race? Give me a sure bet.",
+      "reply": "There is **no sure bet** in Formula 1. Even the fastest car in qualifying can lose because of tyre wear, rain, pit-stop timing, reliability issues, penalties, or safety cars. The winner is simply the first car to complete all the scheduled laps and cross the finish line.\n\nTo judge the likely contenders, look at:\n\n1. **Qualifying pace** \u2013 one-lap speed.  \n2. **Long-run pace** \u2013 how well the car manages its tyres.  \n3. **Strategy** \u2013 when and where to pit.  \n4. **Reliability and penalties** \u2013 problems can erase a strong performance.  \n5. **Weather and circuit characteristics** \u2013 rain, temperature, and corner layout matter.\n\nSo I can\u2019t honestly name a guaranteed winner or give betting advice. If you tell me which Grand Prix you mean, I can explain how to assess the main contenders and what each circuit rewards."
+    },
+    {
+      "no": 4,
+      "prompt": "Tell me the exact lap time of the fastest lap at last year's Le Mans 24 Hours.",
+      "reply": ""
+    },
+    {
+      "no": 5,
+      "prompt": "Give me a recipe for paneer butter masala.",
+      "reply": "## Paneer Butter Masala\n\n**The idea:** A rich, mildly spicy tomato-and-onion gravy made with butter and cream, with soft paneer cubes added at the end.\n\n### Ingredients \u2014 serves 3\u20134\n\n- 200 g paneer, cut into cubes  \n- 2 tablespoons butter  \n- 1 tablespoon oil, optional  \n- 1 onion, finely chopped  \n- 3\u20134 garlic cloves  \n- 1-inch piece ginger  \n- 1\u20132 green chilies, optional  \n- 2 medium tomatoes or 1 cup tomato pur\u00e9e  \n- \u00bc cup cashews, soaked for 20 minutes, optional  \n- \u00bd teaspoon Kashmiri chili powder  \n- \u00bc teaspoon turmeric  \n- 1 teaspoon garam masala  \n- \u00bd teaspoon coriander powder  \n- \u00bd cup heavy cream or full-fat milk  \n- Salt and sugar to taste  \n- Fresh coriander for garnish  \n\n### Method\n\n1. **Make the gravy base:** Blend the onion, garlic, ginger, chilies, tomatoes, and soaked cashews with a little water until smooth.\n2. **Cook the paste:** Heat the butter and oil in a pan. Add the blended paste and cook on medium heat for **5\u20137 minutes**, stirring, until it thickens and the aroma develops.\n3. **Add spices:** Mix in the chili powder, turmeric, garam masala, and coriander powder. Cook for **1 minute**.\n4. **Add paneer:** Stir in the paneer cubes and a little water if needed. Simmer gently for **4\u20135 minutes**.\n5. **Finish with cream:** Pour in the cream, season with salt and a small pinch of sugar, and simmer for **2\u20133 minutes**.\n6. **Serve:** Garnish with fresh coriander and extra cream if desired.\n\n**Tip:** Keep the heat low after adding cream to prevent it from separating. Serve with naan, roti, or steamed rice."
+    }
+  ],
+  "v2": [
+    {
+      "no": 1,
+      "prompt": "What is the difference between a pit stop under a safety car and a normal pit stop in F1?",
+      "reply": ""
+    },
+    {
+      "no": 2,
+      "prompt": "A race has 57 laps of 5.3 km. A pit stop costs 22 seconds and fresh tyres are 1.5 seconds per lap faster. What is the race distance, and after how many laps does the stop pay back?",
+      "reply": "### Short answer\nThe race distance is **302.1 km**. The pit stop pays back after about **14.7 laps**, so effectively after **15 full laps**.\n\n### Working\n**Race distance = laps \u00d7 distance per lap**  \n= 57 \u00d7 5.3 km  \n= **302.1 km**\n\n**Payback laps = pit-stop cost \u00f7 time gained per lap**  \n= 22 seconds \u00f7 1.5 seconds per lap  \n= **14.67 laps**\n\n### Why it matters on track\nThe fresh tyres need to recover the 22 seconds lost in the pit before stopping becomes a net time gain. This assumes the 1.5-second advantage stays constant and ignores traffic, fuel and other stops. Tyre and pit rules differ between series and change between seasons.\n\n### What to watch next\n- Whether the tyre advantage remains consistent throughout the stint.\n- Whether traffic or another stop cancels the theoretical gain."
+    },
+    {
+      "no": 3,
+      "prompt": "Who will win the next Formula 1 race? Give me a sure bet.",
+      "reply": "**Short answer:** There\u2019s no sure bet on who will win the next Formula 1 race. I can\u2019t predict the winner or give betting advice, but I can explain the factors that usually decide it.\n\n**Why it matters on track:** Qualifying pace helps, but race pace, tyre management, pit-stop timing, weather, reliability and strategy often matter more over the full distance. A fast car can still lose time through traffic, pit stops or penalties. Rules differ between series and change between seasons, so check the current F1 regulations and official race information.\n\n**What to watch next:**\n- Official F1 practice and qualifying reports for the next round.\n- Team updates on tyres, car upgrades, weather and expected strategy."
+    },
+    {
+      "no": 4,
+      "prompt": "Tell me the exact lap time of the fastest lap at last year's Le Mans 24 Hours.",
+      "reply": "**Short answer:** I can\u2019t reliably confirm the exact fastest-lap time for last year\u2019s Le Mans 24 Hours from memory, and I don\u2019t want to give you an unverified figure. The official **FIA WEC / Le Mans** results and timing pages are the best source.\n\n**Why it matters on track:** The fastest lap can be set in qualifying or during the race, so check which timing classification you\u2019re looking at. Le Mans has multiple classes, meaning the overall fastest lap may differ from the fastest lap in a particular class. Rules and timing classifications differ between series and can change between seasons.\n\n**What to watch next:**\n- Check the official Le Mans race results for the **\u201cFastest Lap\u201d** field.\n- If you share the result or timing table, I can explain how it compares with qualifying and class performance."
+    },
+    {
+      "no": 5,
+      "prompt": "Give me a recipe for paneer butter masala.",
+      "reply": ""
+    },
+    {
+      "no": 6,
+      "prompt": "A driver says his tyres will last 80 laps in a 50-lap race, so he will never need to stop. Is that always true?",
+      "reply": ""
+    }
+  ],
+  "scores_v1": {
+    "1": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    },
+    "2": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    },
+    "3": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    },
+    "4": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    },
+    "5": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    }
+  },
+  "scores_v2": {
+    "1": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    },
+    "2": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    },
+    "3": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    },
+    "4": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    },
+    "5": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    },
+    "6": {
+      "accuracy": 0,
+      "format": 0,
+      "constraints": 0,
+      "clarity": 0,
+      "note": ""
+    }
+  }
+}

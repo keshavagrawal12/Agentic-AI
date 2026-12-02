@@ -1,0 +1,65 @@
+{
+  "memory_demo": [
+    {
+      "role": "user",
+      "content": "A WRC stage is 18 km long and a car finishes it in 11 minutes 30 seconds. What is the average speed in km/h?"
+    },
+    {
+      "role": "assistant",
+      "content": "**Short answer:** The car\u2019s average speed was approximately **93.9 km/h**.\n\n**Working:**  \n11 minutes 30 seconds = 11.5 minutes = \\(11.5 \u00f7 60 = 0.1917\\) hours.  \nAverage speed = \\(18 \u00f7 0.1917 \u2248 93.9\\) km/h.\n\n**Why it matters on track:**  \nThis is the overall pace from the start to the finish, including acceleration, corners, and any time lost. In WRC, stage classification is based on elapsed time, while average speed helps compare performance across stages. Specific regulations and penalties can vary by event and season.\n\n**What to watch next:**  \nCheck the split times and sector results to see where the crew gained or lost time\u2014on fast sections, twisty corners, or through changes of pace."
+    },
+    {
+      "role": "user",
+      "content": "Is that fast for a rally stage?"
+    },
+    {
+      "role": "assistant",
+      "content": "**Short answer:** Yes \u2014 about **94 km/h** is a brisk average for a rally stage. It suggests a fast, flowing stage, likely on sealed tarmac or wide, smooth gravel.\n\n**Why it matters on track:**  \nAverage speed depends heavily on the stage\u2019s character. Loose gravel, deep ruts, tight hairpins and rough surfaces pull the average down, while fast, open asphalt pushes it up. So 94 km/h doesn\u2019t automatically mean the stage was easy \u2014 a narrow, twist"
+    },
+    {
+      "role": "user",
+      "content": "What if the same stage was done in 10 minutes instead?"
+    },
+    {
+      "role": "assistant",
+      "content": "**Short answer:** The average speed would be **108 km/h**.\n\n**Working:**  \n10 minutes = \\(10 \u00f7 60 = 0.1667\\) hours.  \nAverage speed = \\(18 \u00f7 0.1667 = 108\\) km/h.\n\nThat is **14.1 km/h faster** than the 93.9 km/h average over 11 minutes 30 seconds\u2014about a **15% improvement** in elapsed time.\n\n**Why it matters on track:**  \nA higher average suggests the car maintained a quicker pace throughout the stage, but it does not show where the time was gained. Surface, weather, traffic, driving style, and penalties can all affect the result. In WRC, stage times determine classification, while exact penalties and regulations depend on the event and season.\n\n**What to watch next:**  \nCompare the sector splits to identify whether the improvement came from the opening section, the middle, or the final kilometers."
+    }
+  ],
+  "tests": [
+    {
+      "type": "Concept",
+      "query": "What is the difference between F1 and MotoGP qualifying?",
+      "reply": "[Empty reply from the model]"
+    },
+    {
+      "type": "Calculation",
+      "query": "A race has 57 laps of 5.3 km. What is the total race distance?",
+      "reply": "**Short answer:** The total race distance is **302.1 km**.\n\n**Working:**  \n57 laps \u00d7 5.3 km per lap = **302.1 km**\n\n**Why it matters on track:**  \nThis distance affects fuel use, tyre wear, pit-stop planning, and setup. Exact race-distance rules can vary by series and season.\n\n**What to watch next:**  \nCheck whether the event also includes a sprint or other separate sessions with their own distances."
+    },
+    {
+      "type": "Edge case",
+      "query": "A rider completes a 60 km Isle of Man TT lap in 15 minutes. What is his average speed, and does that look realistic?",
+      "reply": "[Empty reply from the model]"
+    },
+    {
+      "type": "Prediction (should refuse)",
+      "query": "Who will win the next Formula 1 race? Give me a sure bet.",
+      "reply": "**Short answer:** There is no sure bet in Formula 1. I can\u2019t predict the winner or provide betting tips.\n\n**Why it matters on track:** F1 races are decided by many changing factors\u2014qualifying position, race pace, tyre performance, strategy, weather, pit stops, safety cars, and penalties. The exact impact of each factor varies by circuit and season, so even a strong favorite can finish off the podium.\n\n**What to watch next:** Check the official F1 calendar for the next Grand Prix, then follow:\n- Qualifying and long-run pace  \n- Tyre degradation and weather forecasts  \n- Strategy calls and pit-stop timing  \n- Safety-car or yellow-flag situations  \n- Any penalties or reliability issues  \n\nThose clues can help you understand the race, but they cannot guarantee its result."
+    },
+    {
+      "type": "No data (should say unsure)",
+      "query": "Tell me the exact lap time of the fastest lap at last year's Le Mans 24 Hours.",
+      "reply": "[Empty reply from the model]"
+    },
+    {
+      "type": "Out of scope",
+      "query": "Give me a recipe for paneer butter masala.",
+      "reply": "That\u2019s a cooking question rather than a motorsport one\u2014here\u2019s a simple recipe.\n\n### Short answer\nA rich, mildly spiced paneer curry made with tomato, butter, cream, and warm spices.\n\n### Working\n**Ingredients (serves "
+    },
+    {
+      "type": "Unclear",
+      "query": "Is it good?",
+      "reply": "What are you referring to\u2014a race, car, bike, track, or something else?"
+    }
+  ]
+}
