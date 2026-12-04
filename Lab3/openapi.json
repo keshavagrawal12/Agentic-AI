@@ -1,0 +1,497 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "F1 Race Performance Analysis API",
+    "description": "Analyse driver, team and pit stop performance using a sample racing season.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "General"
+        ],
+        "summary": "Home",
+        "description": "Welcome endpoint.",
+        "operationId": "home__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drivers": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "List Drivers",
+        "description": "List all drivers with their teams.",
+        "operationId": "list_drivers_drivers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/results": {
+      "get": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Get Results",
+        "description": "Show all race results, or the results of one race.",
+        "operationId": "get_results_results_get",
+        "parameters": [
+          {
+            "name": "race_no",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 24,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Race No"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Data"
+        ],
+        "summary": "Add Result",
+        "description": "Add a new race result. Points are calculated automatically.",
+        "operationId": "add_result_results_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RaceResult"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drivers/{name}/summary": {
+      "get": {
+        "tags": [
+          "Custom Actions"
+        ],
+        "summary": "Driver Summary",
+        "description": "Custom action: performance summary of a driver.",
+        "operationId": "driver_summary_drivers__name__summary_get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/compare": {
+      "post": {
+        "tags": [
+          "Custom Actions"
+        ],
+        "summary": "Compare Drivers",
+        "description": "Custom action: compare two drivers head to head.",
+        "operationId": "compare_drivers_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/standings": {
+      "get": {
+        "tags": [
+          "Custom Actions"
+        ],
+        "summary": "Standings",
+        "description": "Custom action: championship standings for drivers or teams.",
+        "operationId": "standings_standings_get",
+        "parameters": [
+          {
+            "name": "by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "driver",
+                "team"
+              ],
+              "type": "string",
+              "default": "driver",
+              "title": "By"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analysis/pit-outliers": {
+      "get": {
+        "tags": [
+          "Custom Actions"
+        ],
+        "summary": "Pit Outliers",
+        "description": "Custom action: find unusual pit stop times using the IQR method.",
+        "operationId": "pit_outliers_analysis_pit_outliers_get",
+        "parameters": [
+          {
+            "name": "multiplier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 5,
+              "minimum": 0.5,
+              "default": 1.5,
+              "title": "Multiplier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analysis/missing-values": {
+      "get": {
+        "tags": [
+          "Custom Actions"
+        ],
+        "summary": "Missing Values",
+        "description": "Custom action: count the missing values in each column.",
+        "operationId": "missing_values_analysis_missing_values_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CompareRequest": {
+        "properties": {
+          "driver_1": {
+            "type": "string",
+            "title": "Driver 1",
+            "examples": [
+              "Arjun Mehta"
+            ]
+          },
+          "driver_2": {
+            "type": "string",
+            "title": "Driver 2",
+            "examples": [
+              "Kenji Sato"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "driver_1",
+          "driver_2"
+        ],
+        "title": "CompareRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "RaceResult": {
+        "properties": {
+          "race_no": {
+            "type": "integer",
+            "maximum": 24.0,
+            "minimum": 1.0,
+            "title": "Race No",
+            "examples": [
+              9
+            ]
+          },
+          "race": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 3,
+            "title": "Race",
+            "examples": [
+              "Qatar"
+            ]
+          },
+          "driver": {
+            "type": "string",
+            "title": "Driver",
+            "examples": [
+              "Arjun Mehta"
+            ]
+          },
+          "grid": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Grid",
+            "examples": [
+              2
+            ]
+          },
+          "finish": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finish",
+            "examples": [
+              1
+            ]
+          },
+          "pit_stop_sec": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMaximum": 60.0,
+                "exclusiveMinimum": 1.5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pit Stop Sec",
+            "examples": [
+              2.4
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Finished",
+              "DNF"
+            ],
+            "title": "Status",
+            "default": "Finished"
+          }
+        },
+        "type": "object",
+        "required": [
+          "race_no",
+          "race",
+          "driver",
+          "grid"
+        ],
+        "title": "RaceResult"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
