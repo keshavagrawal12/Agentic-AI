@@ -1,0 +1,9 @@
+test,success,failed_step,message
+File does not exist,False,1,data.load_data failed: File not found: data/no_file.csv
+Wrong file type,False,1,data.load_data failed: Only CSV files are supported
+Missing column,False,1,data.load_data failed: Missing columns: finish
+Empty file,False,1,data.load_data failed: The file has no data rows
+Only invalid rows,False,2,data.clean_data failed: No valid rows left after cleaning
+Negative multiplier,False,3,analysis.detect_pit_outliers failed: Multiplier must be greater than 0
+Text as multiplier,False,3,analysis.detect_pit_outliers failed: could not convert string to float: 'abc'
+Unknown chain,False,-,"Unknown chain 'weather'. Choose from: performance, pitstop"

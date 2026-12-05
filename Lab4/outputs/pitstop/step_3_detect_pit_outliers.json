@@ -1,0 +1,1 @@
+{"lower_limit": 1.938, "upper_limit": 3.438, "recorded_stops": 42, "outliers": [{"race": "Japan", "driver": "Daniel Weber", "team": "Velocity GP", "pit_stop_sec": 9.8}, {"race": "Singapore", "driver": "Marco Rossi", "team": "Apex Motorsport", "pit_stop_sec": 8.4}], "team_average_without_outliers": {"Falcon Racing": 2.507, "Apex Motorsport": 2.521, "Velocity GP": 2.925}}
