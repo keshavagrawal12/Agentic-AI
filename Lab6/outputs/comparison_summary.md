@@ -1,0 +1,3 @@
+                     Process  Time (s)  Total tokens  Agent steps  Delegation calls  Plan length (words)                       Output file
+                  Sequential        37          8541            0                 0                  477              outputs/riya_plan.md
+Hierarchical (manager_agent)       115         58516            3                 3                  539 outputs/riya_plan_hierarchical.md
