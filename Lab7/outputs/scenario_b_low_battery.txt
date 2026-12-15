@@ -1,0 +1,200 @@
+======================================================================
+SCENARIO B: Low battery at the start
+======================================================================
+[o] Robot Brain
+    {-} Recharge If Low
+        -^- Battery Low?
+            --> BatteryOK
+        --> GoToDock
+    {-} Deliver Parcel
+        --> ParcelAvailable
+        -^- Pick Once
+            --> PickParcel
+        -^- Retry Travel
+            [-] Travel
+                --> PathClear
+                --> MoveToDestination
+        --> DeliverParcel
+    [-] Finish Job
+        -^- No Parcel Left?
+            --> ParcelAvailable (finish)
+        --> ReturnToDock
+
+
+--- Tick 1 ---  root status: RUNNING
+[o] Robot Brain [*]
+    {-} Recharge If Low [*]
+        -^- Battery Low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery low (15%)
+        --> GoToDock [*] -- charging, battery 40%
+    {-} Deliver Parcel [-]
+        --> ParcelAvailable [-]
+        -^- Pick Once [-]
+            --> PickParcel [-]
+        -^- Retry Travel [-]
+            [-] Travel [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+    [-] Finish Job [-]
+        -^- No Parcel Left? [-]
+            --> ParcelAvailable (finish) [-]
+        --> ReturnToDock [-]
+
+Blackboard: battery=40%  position=dock  parcel=at_office  obstacle=False  progress=0
+
+--- Tick 2 ---  root status: RUNNING
+[o] Robot Brain [*]
+    {-} Recharge If Low [*]
+        -^- Battery Low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery low (15%)
+        --> GoToDock [*] -- charging, battery 65%
+    {-} Deliver Parcel [-]
+        --> ParcelAvailable [-]
+        -^- Pick Once [-]
+            --> PickParcel [-]
+        -^- Retry Travel [-]
+            [-] Travel [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+    [-] Finish Job [-]
+        -^- No Parcel Left? [-]
+            --> ParcelAvailable (finish) [-]
+        --> ReturnToDock [-]
+
+Blackboard: battery=65%  position=dock  parcel=at_office  obstacle=False  progress=0
+
+--- Tick 3 ---  root status: SUCCESS
+[o] Robot Brain [✓]
+    {-} Recharge If Low [✓]
+        -^- Battery Low? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery low (15%)
+        --> GoToDock [✓] -- charging, battery 90%
+    {-} Deliver Parcel [-]
+        --> ParcelAvailable [-]
+        -^- Pick Once [-]
+            --> PickParcel [-]
+        -^- Retry Travel [-]
+            [-] Travel [-]
+                --> PathClear [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+    [-] Finish Job [-]
+        -^- No Parcel Left? [-]
+            --> ParcelAvailable (finish) [-]
+        --> ReturnToDock [-]
+
+Blackboard: battery=90%  position=dock  parcel=at_office  obstacle=False  progress=0
+
+--- Tick 4 ---  root status: RUNNING
+[o] Robot Brain [*]
+    {-} Recharge If Low [✕]
+        -^- Battery Low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery low (15%)
+        --> GoToDock [-] -- charging, battery 90%
+    {-} Deliver Parcel [*]
+        --> ParcelAvailable [✓]
+        -^- Pick Once [✓] -- oneshot completed
+            --> PickParcel [✓] -- parcel picked up
+        -^- Retry Travel [*] -- running [status: 0 failure from 3]
+            [-] Travel [*]
+                --> PathClear [✓]
+                --> MoveToDestination [*] -- moving, step 1 of 3
+        --> DeliverParcel [-]
+    [-] Finish Job [-]
+        -^- No Parcel Left? [-]
+            --> ParcelAvailable (finish) [-]
+        --> ReturnToDock [-]
+
+Blackboard: battery=85%  position=on_route  parcel=picked  obstacle=False  progress=1
+
+--- Tick 5 ---  root status: RUNNING
+[o] Robot Brain [*]
+    {-} Recharge If Low [✕]
+        -^- Battery Low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery low (15%)
+        --> GoToDock [-] -- charging, battery 90%
+    {-} Deliver Parcel [*]
+        --> ParcelAvailable [✓]
+        -^- Pick Once [✓] -- oneshot completed
+            --> PickParcel [✓] -- parcel picked up
+        -^- Retry Travel [*] -- running [status: 0 failure from 3]
+            [-] Travel [*]
+                --> PathClear [✓]
+                --> MoveToDestination [*] -- moving, step 2 of 3
+        --> DeliverParcel [-]
+    [-] Finish Job [-]
+        -^- No Parcel Left? [-]
+            --> ParcelAvailable (finish) [-]
+        --> ReturnToDock [-]
+
+Blackboard: battery=80%  position=on_route  parcel=picked  obstacle=False  progress=2
+
+--- Tick 6 ---  root status: SUCCESS
+[o] Robot Brain [✓]
+    {-} Recharge If Low [✕]
+        -^- Battery Low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery low (15%)
+        --> GoToDock [-] -- charging, battery 90%
+    {-} Deliver Parcel [✓]
+        --> ParcelAvailable [✓]
+        -^- Pick Once [✓] -- oneshot completed
+            --> PickParcel [✓] -- parcel picked up
+        -^- Retry Travel [✓] -- succeeded [status: 0 failure from 3]
+            [-] Travel [✓]
+                --> PathClear [✓]
+                --> MoveToDestination [✓] -- arrived at the room
+        --> DeliverParcel [✓] -- parcel delivered
+    [-] Finish Job [-]
+        -^- No Parcel Left? [-]
+            --> ParcelAvailable (finish) [-]
+        --> ReturnToDock [-]
+
+Blackboard: battery=75%  position=room  parcel=delivered  obstacle=False  progress=3
+
+--- Tick 7 ---  root status: RUNNING
+[o] Robot Brain [*]
+    {-} Recharge If Low [✕]
+        -^- Battery Low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery low (15%)
+        --> GoToDock [-] -- charging, battery 90%
+    {-} Deliver Parcel [✕]
+        --> ParcelAvailable [✕]
+        -^- Pick Once [-] -- oneshot completed
+            --> PickParcel [-] -- parcel picked up
+        -^- Retry Travel [-] -- succeeded [status: 0 failure from 3]
+            [-] Travel [-]
+                --> PathClear [-]
+                --> MoveToDestination [-] -- arrived at the room
+        --> DeliverParcel [-] -- parcel delivered
+    [-] Finish Job [*]
+        -^- No Parcel Left? [✓] -- failure -> success
+            --> ParcelAvailable (finish) [✕]
+        --> ReturnToDock [*] -- driving back to the dock
+
+Blackboard: battery=73%  position=on_route  parcel=delivered  obstacle=False  progress=3
+
+--- Tick 8 ---  root status: SUCCESS
+[o] Robot Brain [✓]
+    {-} Recharge If Low [✕]
+        -^- Battery Low? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery low (15%)
+        --> GoToDock [-] -- charging, battery 90%
+    {-} Deliver Parcel [✕]
+        --> ParcelAvailable [✕]
+        -^- Pick Once [-] -- oneshot completed
+            --> PickParcel [-] -- parcel picked up
+        -^- Retry Travel [-] -- succeeded [status: 0 failure from 3]
+            [-] Travel [-]
+                --> PathClear [-]
+                --> MoveToDestination [-] -- arrived at the room
+        --> DeliverParcel [-] -- parcel delivered
+    [-] Finish Job [✓]
+        -^- No Parcel Left? [✓] -- failure -> success
+            --> ParcelAvailable (finish) [✕]
+        --> ReturnToDock [✓] -- back at the dock
+
+Blackboard: battery=71%  position=dock  parcel=delivered  obstacle=False  progress=3
+
+Job finished: parcel delivered and robot back at the dock after 8 ticks.

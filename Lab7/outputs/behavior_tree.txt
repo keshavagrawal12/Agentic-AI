@@ -1,0 +1,18 @@
+[o] Robot Brain
+    {-} Recharge If Low
+        -^- Battery Low?
+            --> BatteryOK
+        --> GoToDock
+    {-} Deliver Parcel
+        --> ParcelAvailable
+        -^- Pick Once
+            --> PickParcel
+        -^- Retry Travel
+            [-] Travel
+                --> PathClear
+                --> MoveToDestination
+        --> DeliverParcel
+    [-] Finish Job
+        -^- No Parcel Left?
+            --> ParcelAvailable (finish)
+        --> ReturnToDock
